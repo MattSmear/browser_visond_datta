@@ -1,0 +1,57 @@
+# Dopamine and behavioral syllables, heard
+
+One mouse in an open field for 30 minutes, from the Datta lab: the dopamine sensor dLight1.1 in the dorsomedial
+striatum (fiber photometry, as dF/F), its speed and its turning, and the behavioral syllable it is in at each moment, beside the
+depth camera's video with only the mouse left in it. The dF/F is played as notes, and every one of the 2,285 syllable
+changes as a drum sound.
+
+**Open it:** https://mattsmear.github.io/browser_visond_datta/ in Chrome, and press **Play**. The first Play downloads the instrument file (148 MB); please wait for it
+once.
+
+## What you see and hear
+
+- **Data:** mouse dms-dlight-8, a session of the Datta lab (Harvard Medical School) in an open field, from Markowitz, Gillis et al. 2023 (DANDI:000559, CC BY 4.0): the dopamine sensor dLight1.1 in the dorsomedial striatum, recorded by fiber photometry. The video is the depth camera (Kinect 2) with the floor taken off, so that only the mouse is seen: its height above the floor in color (black at the floor, then dark red, pink and blue, white at 80 mm and above), a dashed circle at the arena's edge, and a small square at the top left in the color of the syllable of that frame. The fiber's cord and the tail are not drawn.
+- **Lanes, from the top:** Syllable, Speed, Angular velocity, dF/F, dF/F notes, Syllable changes. All are on the video's clock, drawn as the lab's files give them. Every line, and every mark of the notes, is drawn in the color of the syllable holding at that time (a stretch of a line, the color at its middle). The page opens on black; the Black background box in the menu bar turns the page, and the videos saved from it, white or black.
+- **Syllable:** the lab's behavioral syllable (MoSeq, offline labels) at each moment, one solid color for each of the 57 syllables, light gray where there is none (five samples at the start). The colors are a set chosen here to be far apart from one another (the paper's figure 1d uses colorcet's glasbey). Point at the strip to read the syllable's number in the file (its place when the syllables are sorted by use), the lab's own id for it (id), and when it starts and ends. Zoomed out, a column shows the syllable that holds longest in it.
+- **Syllable changes:** one mark, and one drum sound, at each of the 2,285 moments the syllable changes (the same drum for every change; choose it under Drums in Sound settings, or switch it off: the standard kit). The mark is in the color of the syllable that begins.
+- **Speed:** the mouse's speed in the plane, mm per second: the file's speed_2d (mm per frame) times 30, as the paper's figure does.
+- **Angular velocity:** how fast the mouse's heading turns, radians per second: the change of its heading from one frame to the next, times 30. (The file's own angular_velocity_2d is the direction of travel, not a rate.)
+- **dF/F:** the lab's dF/F of the 470 nm dLight signal (fluorescence over its baseline), 30 times a second.
+- **dF/F notes:** the dF/F as notes. Every 50 ms there is a note whose row is the dF/F in 36 equal steps from the 5th percentile (lowest row) to the 99th (highest), and a dF/F below the 5th percentile is silent. The dF/F is smoothed first by a Gaussian of 100 ms, because from one sample to the next the raw trace moves about four steps. Rising and falling dF/F play as runs of notes. Each row is a semitone, then the Scale and Key below move it to a note of the scale. Point at a mark to read its range of dF/F (from 0.0009 to 0.0467) and the note it plays.
+- **Play**, or the space bar: the picture scrolls under a line, with the video, and every note and drum sounds as it crosses.
+  **Speed** opens on 1/2 of real time. **Sound settings** has the Scale and Key of the dF/F notes, the instrument, the drum,
+  volume and more. **Help** tells the rest.
+- Mouse wheel: zoom in time. Drag: move. Point at a lane to read it. Shift + drag across the lanes chooses a loop, and
+  **Save menu** saves it as video, sound or MIDI. The address holds your settings: copy it to send someone the same view.
+
+## The data, and what was done to them
+
+- The recording is session dms-dlight-8 of the dandiset "Spontaneous behaviour is structured by reinforcement without explicit
+  reward" (DANDI:000559, https://dandiarchive.org/dandiset/000559), by Jeffrey E. Markowitz, Winthrop Gillis, Maya Jay, Jeffrey Wood, Ryley W. Harris, Robert Cieszkowski, Rebecca Scott, David Brann, Dorothy Koveal, Tomasz Kula, Caleb Weinreb, Mohammed Abdal Monium Osman, Sandra Romero Pinto, Naoshige Uchida, Scott W. Linderman, Bernardo Sabatini, Sandeep Robert Datta; the paper is Markowitz, Gillis et al.,
+  Nature, https://doi.org/10.1038/s41586-022-05611-2. The dandiset is licensed CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). The lab's files are used as they are given: dF/F, speed, heading and syllable labels from the session's NWB file, and the depth video.
+- Changes made here: the dF/F, speed and heading are drawn on the video's clock (the labels and the dF/F are on one 30 Hz
+  clock; the video's frames are put on it by a straight line through the NWB file's frame times). The angular velocity is
+  worked out here from the heading. The dF/F notes are made here from the dF/F (see above). The video is the depth video with
+  the lab's own floor taken off, then colored by the mouse's height, cropped to the arena and made smaller; the fiber's cord
+  and the tail are not drawn. The syllables' colors are a set chosen here.
+
+## What is here
+
+- `index.html` and the `.js` files: the viewer from SteinmetzLab/rasterViewer
+  (https://github.com/SteinmetzLab/rasterViewer, forked at https://github.com/MattSmear/rasterViewer
+  with its author's blessing), changed to draw and play ViSoND data (`visond_mode.js`, `visond_player.js`, `video_panel.js`,
+  `save_files.js`, edits to `viewer.js` and `traces.js`). That repository has no license file.
+- `data/`: the session: `player.json` (every note and every syllable change, the syllables' colors and names, this page's
+  help text), `labels_syllable.bin` (the syllable at each moment), `trace_*.f32` (speed, angular velocity and dF/F).
+- `video/`: the mouse's video (564 x 564, 29.9762 frames a second, 17 MB; its time is the recording's time).
+- `soundfont/`: **FluidR3_GM** by Frank Wen, MIT license (`soundfont/FluidR3_GM-copyright.txt`).
+  The file is stored in 4 parts because GitHub refuses files over 100 MB. The page joins
+  them and checks the length and the SHA-256 (`74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0`) before using it.
+- `vendor/`: the player, copied unchanged from npm: spessasynth_lib and spessasynth_core
+  (Apache-2.0), stb-vorbis (Apache-2.0), fflate (MIT). The Save menu writes video with mediabunny (MPL-2.0), unchanged too.
+  Versions and checksums: `vendor/SOURCES.txt`.
+
+Made with ViSoND, https://github.com/Smear-Lab/ViSoND.
+
+No license has been chosen yet for the changes made in this repository.

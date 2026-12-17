@@ -155,20 +155,20 @@
    "color_by": "syllable"
   },
   {
-   "name": "angular_velocity",
-   "label": "Angular velocity",
-   "unit": "rad/s",
-   "file": "trace_angular_velocity.f32",
+   "name": "height",
+   "label": "Height",
+   "unit": "mm",
+   "file": "trace_height.f32",
    "n": 54001,
    "t0": 15.196612457645166,
    "dt": 0.033333337354305194,
    "ylim": [
-    -7.0,
-    7.0
+    15.0,
+    60.0
    ],
    "show": true,
-   "n_valid": 53999,
-   "sum": 72.24720980158918,
+   "n_valid": 54001,
+   "sum": 1610440.8314056396,
    "description": "",
    "color_by": "syllable"
   },

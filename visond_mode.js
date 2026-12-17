@@ -323,28 +323,37 @@ const VisondMode = {
     document.getElementById("sonify").before(label);
     // the windows in another order (Matt, 2026-12-14: "make an option to sort the sniffs by instantaneous rate, high to
     // low"): each order is a session of its own (data/bouts_<name>/), so the page loads again
-    if (!VISOND.cuts || !VISOND.window_sorts) return;
-    const l2 = document.createElement("label"), by = document.createElement("select");
-    by.id = "vsort";
-    for (const [v, t] of VISOND.window_sorts) {
-      const o = document.createElement("option"); o.value = v; o.textContent = t; by.appendChild(o);
+    if (!VISOND.cuts) return;
+    if (VISOND.window_sorts) {
+      const l2 = document.createElement("label"), by = document.createElement("select");
+      by.id = "vsort";
+      for (const [v, t] of VISOND.window_sorts) {
+        const o = document.createElement("option"); o.value = v; o.textContent = t; by.appendChild(o);
+      }
+      by.value = BOUTS;
+      by.addEventListener("change", () => {
+        const q = new URLSearchParams(location.search), p = new URLSearchParams(location.hash.slice(1));
+        q.set("bouts", by.value); p.delete("t0"); p.delete("t1");
+        location.href = `${location.pathname}?${q}#${p}`;
+      });
+      l2.append("Sort sniffs ", by);
+      document.getElementById("sonify").before(l2);
     }
-    by.value = BOUTS;
-    by.addEventListener("change", () => {
-      const q = new URLSearchParams(location.search), p = new URLSearchParams(location.hash.slice(1));
-      q.set("bouts", by.value); p.delete("t0"); p.delete("t1");
-      location.href = `${location.pathname}?${q}#${p}`;
-    });
-    l2.append("Sort sniffs ", by);
-    document.getElementById("sonify").before(l2);
     // windows in groups (Matt, 2026-12-14: "keep head fixed and freely moving separated when sorted this way"): a button
-    // for each goes to its first windows
-    for (const [name, first] of VISOND.window_blocks || []) {
+    // for each goes to its first windows; more than 8 groups (the Datta page's 58 syllables, 2026-12-17) are a menu, not buttons
+    const blocks = VISOND.window_blocks || [], goTo = (first) => { state.t0 = VISOND.cuts[first][0]; state.t1 = VISOND.view_s > 0 ? state.t0 + VISOND.view_s : state.t0 + 10; clampView(); requestRender(); };
+    if (blocks.length > 8) {
+      const l3 = document.createElement("label"), go = document.createElement("select");
+      go.id = "vgoto"; go.title = `Go to the first ${cutNoun()} of a group`;
+      const none = document.createElement("option"); none.value = ""; none.textContent = "..."; go.appendChild(none);
+      blocks.forEach(([name], i) => { const o = document.createElement("option"); o.value = String(i); o.textContent = name; go.appendChild(o); });
+      go.addEventListener("change", () => { if (go.value !== "") goTo(blocks[+go.value][1]); go.blur(); go.value = ""; });
+      l3.append("Go to ", go);
+      document.getElementById("sonify").before(l3);
+    } else for (const [name, first] of blocks) {
       const b = document.createElement("button");
       b.className = "vblock"; b.textContent = name; b.title = `Go to the start of the ${name.toLowerCase()} ${cutNoun()}s`;
-      b.addEventListener("click", () => {
-        b.blur(); state.t0 = VISOND.cuts[first][0]; state.t1 = state.t0 + (VISOND.view_s || 10); clampView(); requestRender();
-      });
+      b.addEventListener("click", () => { b.blur(); goTo(first); });
       document.getElementById("sonify").before(b);
     }
   },
@@ -423,7 +432,7 @@ const VisondMode = {
   there are more notes than the synth can hold. Hiding an area does not silence it.` : `${VISOND.pitch_by === "order" ? "Units next to each other in the order of the picture share a note" : "Units that fire alike share a note"}; <b>Notes</b> (in <b>Sound settings</b>) sets how
   many notes the units are shared among${VISOND.cuts ? "; in this view the units' order can come from its windows alone while their notes come from the whole recording, so a unit higher up can be lower in pitch" : VISOND.pitch_order === "none" ? "; units are put on the picture in the order of their numbers, not by how alike they fire, so a unit higher up can be lower in pitch" : ", and a unit higher on the picture is never lower in pitch" + (VISOND.pitch_order === "track" ? " (within its track: each track runs through the notes from its own bottom unit)" : "")}.`}
   Each track has its own instrument.${sn ? " Each inhalation plays one note, higher for faster sniffing: each step of sniffing rate is the next note of the units' <b>Scale</b> and <b>Key</b>, from the sniffs' own <b>Lowest note</b> up (<b>Sniffs</b> in <b>Sound settings</b>)." : ""}${evs.length ? " " +
-    evs.map((e) => e.silent ? `Each ${e.noun} is marked on its lane (${e.label}), with no sound.<br>` : `Each ${e.noun} plays one drum note (${e.label}: note ${e.drum_note} of the standard drum kit; <b>Drums</b> in <b>Sound settings</b> switches it off or changes it).`).join(" ") : ""}${evs.length && VISOND.drum_samples ? ` The <b>Drums</b> menus also offer the drum samples <b>${VISOND.drum_samples.name}</b>: a sample plays once, to its own end, at its own pitch.` : ""}${sn && VISOND.drum_samples && (VISOND.drum_samples.instruments || []).length ? ` The sniffs' <b>Instrument</b> menu also offers ${VISOND.drum_samples.instruments.map((q) => `<b>${q.name}</b>`).join(", ")}: each sniff plays the sample at its note's pitch (faster for a higher note), once, to its end.` : ""}
+    evs.map((e) => e.silent ? `Each ${e.noun} is marked on its lane (${e.label}), with no sound.<br>` : `Each ${e.noun} plays one drum sound (${e.label}: note ${e.drum_note} of the standard drum kit${VISOND.drum_samples && (VISOND.drum_samples.sounds || []).some((s) => (s.gm || []).includes(e.drum_note)) ? `, played by the sample <b>${VISOND.drum_samples.sounds.find((s) => (s.gm || []).includes(e.drum_note)).name}</b>, which stands for it` : ""}; <b>Drums</b> in <b>Sound settings</b> switches it off or changes it).`).join(" ") : ""}${evs.length && VISOND.drum_samples ? ` The <b>Drums</b> menus also offer the drum samples <b>${VISOND.drum_samples.name}</b>: a sample plays once, to its own end, at its own pitch.` : ""}${sn && VISOND.drum_samples && (VISOND.drum_samples.instruments || []).length ? ` The sniffs' <b>Instrument</b> menu also offers the ${VISOND.drum_samples.instruments.length} samples of ${[...new Set(VISOND.drum_samples.instruments.map((q) => q.group || VISOND.drum_samples.name))].map((g) => `<b>${g}</b>`).join(" and ")}: each sniff plays the sample at its note's pitch (faster for a higher note), once, to its end.` : ""}
   All spikes sound, whichever the picture shows.${audio ? ` In <b>Sound settings</b>, <b>Song</b> (off when the page opens) plays
   the recording's own sound along with the picture, at the Speed you chose, as a tape does: slower is also lower in pitch.
   <b>Spike notes</b> switches the notes of the spikes off, so that the song plays alone. The song and the spikes each have a volume.` : ""}<br><br>

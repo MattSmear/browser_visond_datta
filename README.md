@@ -10,14 +10,14 @@ once.
 
 ## What you see and hear
 
-- **Data:** mouse dms-dlight-8, a session of the Datta lab (Harvard Medical School) in an open field, from Markowitz, Gillis et al. 2023 (DANDI:000559, CC BY 4.0): the dopamine sensor dLight1.1 in the dorsomedial striatum, recorded by fiber photometry. The video is the depth camera (Kinect 2) with the floor taken off, so that only the mouse is seen: its height above the floor in color (black at the floor, then dark red, pink and blue, white at 80 mm and above), a dashed circle at the arena's edge, and a small square at the top left in the color of the syllable of that frame. The fiber's cord and the tail are not drawn.
-- **Lanes, from the top:** Syllable, Speed, Angular velocity, dF/F, dF/F notes, Syllable changes. All are on the video's clock, drawn as the lab's files give them. Every line, and every mark of the notes, is drawn in the color of the syllable holding at that time (a stretch of a line, the color at its middle). The page opens on black; the Black background box in the menu bar turns the page, and the videos saved from it, white or black.
+- **Data:** mouse dms-dlight-8, a session of the Datta lab (Harvard Medical School) in an open field, from Markowitz, Gillis et al. 2023 (DANDI:000559, CC BY 4.0): the dopamine sensor dLight1.1 in the dorsomedial striatum, recorded by fiber photometry. The video is the depth camera (Kinect 2) with the floor taken off, so that only the mouse is seen: its height above the floor in color (black at the floor, then dark red, pink and blue, white at 80 mm and above), a dashed circle at the arena's edge, and a small square at the top left in the color of the syllable of that frame. The fiber's cord and the tail are not drawn. The video has two panes side by side. The right one is the same mouse egocentric, as the lab's pipeline holds it (the file's processed_depth_video: 80 x 80 pixels of height in mm, centered on the mouse and drawn facing up), in the same colors and the same height scale, with the same square.
+- **Lanes, from the top:** Syllable, Speed, Height, dF/F, dF/F notes, Syllable changes. All are on the video's clock, drawn as the lab's files give them. Every line, and every mark of the notes, is drawn in the color of the syllable holding at that time (a stretch of a line, the color at its middle). The page opens on black; the Black background box in the menu bar turns the page, and the videos saved from it, white or black.
 - **Syllable:** the lab's behavioral syllable (MoSeq, offline labels) at each moment, one solid color for each of the 57 syllables, light gray where there is none (five samples at the start). The colors are a set chosen here to be far apart from one another (the paper's figure 1d uses colorcet's glasbey). Point at the strip to read the syllable's number in the file (its place when the syllables are sorted by use), the lab's own id for it (id), and when it starts and ends. Zoomed out, a column shows the syllable that holds longest in it.
-- **Syllable changes:** one mark, and one drum sound, at each of the 2,285 moments the syllable changes (the same drum for every change; choose it under Drums in Sound settings, or switch it off: the standard kit). The mark is in the color of the syllable that begins.
+- **Syllable changes:** one mark, and one drum sound, at each of the 2,285 moments the syllable changes (the same drum for every change; it opens on the closed hi-hat of the TR-808 samples of Michael Fischer; choose another under Drums in Sound settings, or switch it off: the 116 sounds of that TR-808, then the standard kit). The mark is in the color of the syllable that begins.
 - **Speed:** the mouse's speed in the plane, mm per second: the file's speed_2d (mm per frame) times 30, as the paper's figure does.
-- **Angular velocity:** how fast the mouse's heading turns, radians per second: the change of its heading from one frame to the next, times 30. (The file's own angular_velocity_2d is the direction of travel, not a rate.)
+- **Height:** how high the mouse is above the floor, millimeters: the third column of the file's position (x, y, height), 30 times a second. It rises when the mouse rears. (The file has the mouse's height, not the head's alone.)
 - **dF/F:** the lab's dF/F of the 470 nm dLight signal (fluorescence over its baseline), 30 times a second.
-- **dF/F notes:** the dF/F as notes. Every 50 ms there is a note whose row is the dF/F in 36 equal steps from the 5th percentile (lowest row) to the 99th (highest), and a dF/F below the 5th percentile is silent. The dF/F is smoothed first by a Gaussian of 100 ms, because from one sample to the next the raw trace moves about four steps. Rising and falling dF/F play as runs of notes. Each row is a semitone, then the Scale and Key below move it to a note of the scale. Point at a mark to read its range of dF/F (from 0.0009 to 0.0467) and the note it plays.
+- **dF/F notes:** the dF/F as notes. Every 50 ms there is a note whose row is the dF/F in 36 equal steps from the 5th percentile (lowest row) to the 99th (highest), and a dF/F below the 5th percentile is silent. The dF/F is smoothed first by a Gaussian of 100 ms, because from one sample to the next the raw trace moves about four steps. Rising and falling dF/F play as runs of notes. Each row is a semitone, then the Scale and Key below move it to a note of the scale. Point at a mark to read its range of dF/F (from 0.0009 to 0.0467) and the note it plays. Under Lanes in Sound settings, dF/F notes a second gives the same dF/F at another rate (5, 10, 20, 30, 60, 120; it opens on 20): a note every 1 / rate second, the smoothing and the percentiles the same; a note is 40 ms long, or 0.8 of its tick if that is shorter.
 - **Play**, or the space bar: the picture scrolls under a line, with the video, and every note and drum sounds as it crosses.
   **Speed** opens on 1/2 of real time. **Sound settings** has the Scale and Key of the dF/F notes, the instrument, the drum,
   volume and more. **Help** tells the rest.
@@ -44,7 +44,7 @@ once.
   `save_files.js`, edits to `viewer.js` and `traces.js`). That repository has no license file.
 - `data/`: the session: `player.json` (every note and every syllable change, the syllables' colors and names, this page's
   help text), `labels_syllable.bin` (the syllable at each moment), `trace_*.f32` (speed, angular velocity and dF/F).
-- `video/`: the mouse's video (564 x 564, 29.9762 frames a second, 17 MB; its time is the recording's time).
+- `video/`: the mouse's video (1128 x 564, 29.9762 frames a second, 63 MB; its time is the recording's time).
 - `soundfont/`: **FluidR3_GM** by Frank Wen, MIT license (`soundfont/FluidR3_GM-copyright.txt`).
   The file is stored in 4 parts because GitHub refuses files over 100 MB. The page joins
   them and checks the length and the SHA-256 (`74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0`) before using it.
@@ -55,3 +55,9 @@ once.
 Made with ViSoND, https://github.com/Smear-Lab/ViSoND.
 
 No license has been chosen yet for the changes made in this repository.
+
+## Drum sounds
+
+The drum sounds are samples of a real Roland TR-808 Rhythm Composer: *Roland TR-808 Rhythm Composer Sound Sample Set 1.0.0* (1994) by
+Michael Fischer (Technopolis), 116 sounds recorded from the machine, 16 bits, 44.1 kHz. They are in the TidalCycles repository
+https://github.com/tidalcycles/sounds-tr808-fischer, whose LICENSE file is CC0 1.0. `data/drum_samples.sf2` holds them; the page's **Sound settings** offers them under Drums.

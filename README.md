@@ -36,6 +36,15 @@ once.
   the lab's own floor taken off, then colored by the mouse's height, cropped to the arena and made smaller; the fiber's cord
   and the tail are not drawn. The syllables' colors are a set chosen here.
 
+
+## The Show menu
+
+**Show**, in the bar, picks the whole recording or **By syllable**: the whole recording, or each instance of each syllable cut out of it, one after another: the lab's syllables in the order of their numbers in the strip (its place when the syllables are sorted by use; "no syllable", the five samples at the start, last), the instances of one syllable in the order of time. A window is one instance, from its first sample to its last, with no time before or after; there is empty time (white) between instances, and more between syllables, and Play is silent there. The lines, the dF/F notes (dF/F notes a second in Sound settings works here too) and the drum marks are those of the time inside each window; a drum mark is the start of an instance, so each instance but the first of the recording begins with one. The video is the recording's: the page finds each window's time in it. The x axis names each syllable under its instances (where there is room); Go to in the bar jumps to the first instance of a syllable; the corner shows the instance and the recording's time under the pointer. The view opens on all of it; Whole session shows it again.
+
+Each of those views is the recording cut into windows and kept as a session of its own, a folder of the files the page loads:
+`data/bouts/` (`?bouts=1`). Choosing a view loads the page again with it. A window's spikes and traces are the recording's own, cut out; the
+instrument file, the drum samples and the video are the page's own.
+
 ## What is here
 
 - `index.html` and the `.js` files: the viewer from SteinmetzLab/rasterViewer
